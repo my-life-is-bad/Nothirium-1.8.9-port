@@ -1,24 +1,22 @@
 package meldexun.nothirium.renderer.chunk;
 
-import java.util.Arrays;
-import java.util.concurrent.CompletableFuture;
-
-import javax.annotation.Nullable;
-
 import meldexun.memoryutil.UnsafeByteBuffer;
 import meldexun.nothirium.api.renderer.IVBOPart;
-import meldexun.nothirium.api.renderer.chunk.ChunkRenderPass;
-import meldexun.nothirium.api.renderer.chunk.IChunkRenderer;
-import meldexun.nothirium.api.renderer.chunk.IRenderChunk;
-import meldexun.nothirium.api.renderer.chunk.IRenderChunkDispatcher;
-import meldexun.nothirium.api.renderer.chunk.IRenderChunkTask;
-import meldexun.nothirium.api.renderer.chunk.RenderChunkTaskResult;
+import meldexun.nothirium.api.renderer.chunk.*;
+import meldexun.nothirium.mc.config.NothiriumConfig;
 import meldexun.nothirium.util.Direction;
 import meldexun.nothirium.util.SectionPos;
 import meldexun.nothirium.util.VisibilitySet;
 import meldexun.nothirium.util.collection.Enum2ObjMap;
 import meldexun.nothirium.util.math.MathUtil;
 import meldexun.renderlib.util.Frustum;
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.potion.Potion;
+
+import javax.annotation.Nullable;
+import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
 
 public abstract class AbstractRenderChunk implements IRenderChunk {
 
@@ -75,6 +73,10 @@ public abstract class AbstractRenderChunk implements IRenderChunk {
 
 	public boolean isFogCulled(double cameraX, double cameraY, double cameraZ, double fogEndSqr) {
 		// TODO support other fog shapes
+
+        if (!NothiriumConfig.cullIfBlind && ((EntityLivingBase) Minecraft.getMinecraft().getRenderViewEntity()).isPotionActive(Potion.blindness))
+            return false;
+
 		double x = MathUtil.clamp(cameraX, this.getX(), this.getX() + 16) - cameraX;
 		double y = MathUtil.clamp(cameraY, this.getY(), this.getY() + 16) - cameraY;
 		double z = MathUtil.clamp(cameraZ, this.getZ(), this.getZ() + 16) - cameraZ;

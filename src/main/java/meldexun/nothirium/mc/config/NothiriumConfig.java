@@ -15,6 +15,9 @@ public class NothiriumConfig {
 
     public static RenderEngine renderEngine = RenderEngine.AUTOMATIC;
 
+    @Config.Comment("Forces non visible chunks to cull if blindness effect is active.")
+    public static boolean cullIfBlind = true;
+
     public static RenderEngine getRenderEngine() {
         return getRenderEngine(renderEngine);
     }

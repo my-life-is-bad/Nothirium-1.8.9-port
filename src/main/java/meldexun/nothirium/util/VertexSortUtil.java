@@ -3,9 +3,9 @@ package meldexun.nothirium.util;
 import java.util.BitSet;
 import java.util.stream.IntStream;
 
-import it.unimi.dsi.fastutil.ints.IntArrays;
-import it.unimi.dsi.fastutil.ints.IntComparator;
-import it.unimi.dsi.fastutil.ints.IntComparators;
+import repack.fastutil.ints.IntArrays;
+import repack.fastutil.ints.IntComparator;
+import repack.fastutil.ints.IntComparators;
 import meldexun.memoryutil.MemoryAccess;
 import meldexun.memoryutil.UnsafeBufferUtil;
 

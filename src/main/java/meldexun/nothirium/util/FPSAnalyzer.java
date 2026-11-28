@@ -6,9 +6,9 @@ import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import it.unimi.dsi.fastutil.longs.LongArrayList;
-import it.unimi.dsi.fastutil.longs.LongComparators;
-import it.unimi.dsi.fastutil.longs.LongIterator;
+import repack.fastutil.longs.LongArrayList;
+import repack.fastutil.longs.LongComparators;
+import repack.fastutil.longs.LongIterator;
 
 public class FPSAnalyzer {
 

@@ -7,6 +7,7 @@ import meldexun.asmutil2.IClassTransformerRegistry;
 import meldexun.asmutil2.NonLoadingClassWriter;
 import meldexun.asmutil2.reader.ClassUtil;
 import meldexun.nothirium.mc.asm.compatibility.OptifineTransformer;
+import meldexun.nothirium.mc.asm.compatibility.PatcherModTransformer;
 import meldexun.nothirium.mc.asm.compatibility.ReplayModTransformer;
 import net.minecraft.launchwrapper.IClassTransformer;
 import net.minecraft.launchwrapper.Launch;
@@ -156,6 +157,9 @@ public class NothiriumClassTransformer extends HashMapClassNodeClassTransformer 
 		}
         if (doesClassExist.test("com.replaymod.core.ReplayMod")) {
             ReplayModTransformer.registerTransformers(registry);
+        }
+        if (doesClassExist.test("club.sk1er.patcher.Patcher")) {
+            PatcherModTransformer.registerTransformers(registry);
         }
 
 		IOException e = null;

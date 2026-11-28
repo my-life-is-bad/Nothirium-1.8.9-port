@@ -2,10 +2,10 @@ package meldexun.nothirium.util;
 
 import java.util.function.Consumer;
 
-import it.unimi.dsi.fastutil.objects.Object2ObjectAVLTreeMap;
-import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
-import it.unimi.dsi.fastutil.objects.Object2ObjectRBTreeMap;
-import it.unimi.dsi.fastutil.objects.Object2ObjectSortedMap;
+import repack.fastutil.objects.Object2ObjectAVLTreeMap;
+import repack.fastutil.objects.Object2ObjectMap;
+import repack.fastutil.objects.Object2ObjectRBTreeMap;
+import repack.fastutil.objects.Object2ObjectSortedMap;
 import meldexun.nothirium.util.SectorizedList.Sector;
 import meldexun.reflectionutil.ReflectionField;
 import meldexun.reflectionutil.ReflectionMethod;

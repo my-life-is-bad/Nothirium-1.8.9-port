@@ -5,8 +5,8 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.stream.IntStream;
 
-import it.unimi.dsi.fastutil.ints.IntArrayFIFOQueue;
-import it.unimi.dsi.fastutil.ints.IntPriorityQueue;
+import repack.fastutil.ints.IntArrayFIFOQueue;
+import repack.fastutil.ints.IntPriorityQueue;
 import meldexun.nothirium.util.collection.Enum2ObjMap;
 
 public class VisibilityGraph {
