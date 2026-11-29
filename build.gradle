@@ -51,6 +51,7 @@ configurations {
 repositories {
     maven { url 'https://repo.spongepowered.org/maven/' }
     maven { url = 'https://www.cursemaven.com' }
+    maven { url 'https://maven.cleanroommc.com' }
     ivy {
     url 'https://github.com/'
 
@@ -76,9 +77,11 @@ dependencies {
     //     exclude module: 'log4j-core'
     // }
 
-    deobfCompile 'my-life-is-bad:RenderLib-1.8.9-port:1.8.9-1.4.5.6@jar'
+    compile 'zone.rong:mixinbooter:11.0'
 
-    deobfCompile 'my-life-is-bad:ConfigurationsBackport:1.8.9-1.1@jar'
+    deobfCompile 'my-life-is-bad:RenderLib-1.8.9-port:1.8.9-1.4.5.6@jar'
+    deobfCompile 'my-life-is-bad:ConfigurationsBackport:1.8.9-1.2@jar'
+
     if (systemOs.contains("mac"))
     {
         compile 'org.lwjgl.lwjgl:lwjgl_util:2.9.4-nightly-20150209'
